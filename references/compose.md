@@ -42,13 +42,15 @@ ASCII fallback: box-drawing characters. Do not `pip install` pyfiglet. If `figle
 
 ## Badges
 
-Row 1 — only what exists: workflow status, license, version from the scan.
+Row 1 — only what exists: workflow status, license, version from the scan. For an `agent-skill` personality, add an [Agent Skills](https://agentskills.io) compatible badge.
 
 Row 2 — skillicons.dev slugs from `tech`, max 8.
 
 Row 3 — GitHub stars/forks/issues only when `github` is set.
 
 Do not emit more than a dozen meaningful badges.
+
+For a skill repository, the first install line is `npx skills add {owner}/{repo}` when the origin is GitHub. Then show copy/symlink paths for hosts the scan cannot detect.
 
 ## Skillicons map
 
@@ -73,6 +75,10 @@ Root README gets a package table and an optional Mermaid dependency graph. Per-p
 ## Voice
 
 STE-flavored prose: short sentences, active voice, no synonym rotation for the same thing. The hook may be vivid. Do not use empty marketing adjectives.
+
+## Limits
+
+Say what this README (or this skill) will not do. Pull from real siblings: docs sites, changelogs, screenshots, GIFs, NotebookLM. A limits list from evidence beats a feature list from hope.
 
 ## CONTRIBUTING.md
 

@@ -31,11 +31,17 @@ This skill is a **documents spoke**. In Temperance, enter through `citrinitas-bu
 - Release notes from git history → `changelog-generator`
 - PNG screenshots → `screenshots`
 - Mermaid GIF → `mermaid-to-gif`
-- NotebookLM assets → `notebooklm` (only if the user asked)
+- NotebookLM assets → `notebooklm` (only if the user asked). Read `references/notebooklm.md`. Markdown sources work. JSON uploads are rejected.
 
 ## Hosts
 
 Works as a standalone Agent Skill on Claude Code, Codex, Cursor, Grok, OpenCode, and Craft.
+
+Install from GitHub with the skills CLI (same pattern as other public skills):
+
+```bash
+npx skills add Sheshiyer/readme-skill
+```
 
 Temperance: documents cluster spoke. Discovery hub is `citrinitas-build-documents`. The documents cluster stays deferred. Do not enumerate this spoke at startup.
 
@@ -128,3 +134,4 @@ Optional `<repo-root>/.readme-gen.json`:
 | `references/update-mode.md` | Existing README or `--update` |
 | `references/temperance.md` | Temperance, organs, or workflow routing |
 | `references/safety.md` | Secrets, internals, public-copy fence |
+| `references/notebooklm.md` | User asked for NotebookLM; CLI flags and upload limits |

@@ -1,0 +1,21 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Scan and lint
+        run: |
+          node scripts/scan.mjs . --json
+          node scripts/lint-readme.mjs README.md
+      - name: Unit tests
+        run: node --test scripts/scan.test.mjs
