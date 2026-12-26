@@ -1,0 +1,7 @@
+.worktrees/
+.DS_Store
+.superset/
+.planning/NEXT-WAVE.json
+.temperance/manifest.json
+.temperance/project.json
+README.old.md

@@ -8,7 +8,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "bash /Users/sheshnarayaniyer/.craft-agent/workspaces/my-workspace/scripts/readme-push-counter.sh",
+            "command": "bash optional/craft/readme-push-counter.sh",
             "timeout": 5000
           }
         ]

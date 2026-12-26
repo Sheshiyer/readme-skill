@@ -1,0 +1,13 @@
+{
+  "name": "readme-skill",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Agent Skill that scans a repository and writes a truthful README.md",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "scan": "node scripts/scan.mjs . --json",
+    "lint-readme": "node scripts/lint-readme.mjs README.md",
+    "test": "node --test scripts/scan.test.mjs"
+  }
+}
