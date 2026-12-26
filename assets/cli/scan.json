@@ -1,0 +1,90 @@
+{
+  "name": "readme-skill",
+  "description": "Agent Skill that scans a repository and writes a truthful README.md",
+  "version": "3.0.0",
+  "license": "MIT",
+  "personality": "agent-skill",
+  "languages": [
+    {
+      "id": "js",
+      "files": 3
+    },
+    {
+      "id": "bash",
+      "files": 1
+    }
+  ],
+  "tech": [
+    "node"
+  ],
+  "github": {
+    "owner": "Sheshiyer",
+    "repo": "readme-skill"
+  },
+  "remotes": [
+    {
+      "name": "origin",
+      "url": "https://github.com/Sheshiyer/readme-skill.git"
+    }
+  ],
+  "git": {
+    "present": true,
+    "latestTag": "v2.0.0",
+    "headDate": "2026-12-26T17:20:29+05:30"
+  },
+  "ci": {
+    "workflows": [
+      "ci.yml"
+    ]
+  },
+  "tests": {
+    "present": true
+  },
+  "docs": {
+    "readme": true,
+    "contributing": false,
+    "changelog": true,
+    "codeOfConduct": false,
+    "envExample": false
+  },
+  "structure": {
+    "srcDirs": [
+      "scripts",
+      "references"
+    ],
+    "bin": false,
+    "monorepo": false,
+    "packages": [],
+    "skill": true
+  },
+  "health": {
+    "ci": true,
+    "tests": true,
+    "types": false,
+    "lint": false,
+    "docs": true
+  },
+  "markers": [
+    "badges",
+    "tech-stack",
+    "hook",
+    "features",
+    "architecture",
+    "tree",
+    "notebooklm-report",
+    "notebooklm-metadata",
+    "health"
+  ],
+  "projectDocs": {
+    "planning": true,
+    "isa": true,
+    "agents": true,
+    "handoff": false,
+    "projectMd": true
+  },
+  "releaseDocs": [
+    "CHANGELOG.md"
+  ],
+  "funding": false,
+  "generatedAt": "2026-12-26T20:47:08.342Z"
+}

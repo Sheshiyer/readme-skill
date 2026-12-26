@@ -29,15 +29,11 @@
 - `releaseDocs` — changelog / release-checklist paths that exist
 - `funding` — `.github/FUNDING.yml`
 
-## Temperance
+## Project files
 
-- `temperance.planning` — `.planning/`
-- `temperance.isa` — `ISA.md`
-- `temperance.agents` — `AGENTS.md`
-- `temperance.handoff` — `.project/HANDOFF.md`
-- `temperance.projectMd` — `.planning/PROJECT.md` or `PROJECT.md`
+The scan may note whether `.planning/`, `ISA.md`, `AGENTS.md`, or `.project/HANDOFF.md` exist. Treat them as evidence that the repo has a local plan or acceptance file.
 
-Use these as context for the README. Do not dump organ names, local ports, or host paths into the public file.
+You may say a project plan exists. Do not copy those files, and do not dump runtime internals into the README.
 
 ## Personality
 
@@ -47,4 +43,4 @@ One of: `cli`, `web`, `api`, `library`, `devops`, `ml`, `monorepo`, `agent-skill
 
 ## Forbidden reads
 
-Do not open `.env`, `credentials.json`, private keys, Keychain items, or files named in `SECRET_NAMES` inside `scan.mjs`.
+Do not open `.env`, `credentials.json`, private keys, or files named in `SECRET_NAMES` inside `scan.mjs`.

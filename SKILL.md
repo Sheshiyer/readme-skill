@@ -1,57 +1,42 @@
 ---
 name: readme
-description: "Write or update a repository README.md from a local scan, with optional visual badges, architecture diagrams, and merge markers. USE WHEN the user asks for a README, project landing docs, visual repo storytelling, badges, architecture overview, or CONTRIBUTING.md in markdown."
-version: "2.0.0"
+description: Scan a repository and write or update a truthful README.md. Use when the user asks for a README, Markdown landing docs, badges, an architecture overview, or CONTRIBUTING.md.
+version: "3.0.0"
 license: MIT
-metadata:
-  cluster: documents
-  alchemy: citrinitas
-  phase: build
-  origin: authored
-  originSource: thoughtseed
 ---
 
-# README — visual repo landing page
+# readme
 
-Scan the repository. Classify it. Write a README that a stranger can trust in ten seconds.
+Scan the repository. Classify it. Write a README a stranger can trust.
 
-The README is **editable Markdown**. Hosted badge images and Capsule Render SVGs are derived renders. Keep the Markdown as the source.
+The README is **editable Markdown**. Badge images and Capsule Render SVGs are optional chrome. Keep the Markdown as the source.
 
-This skill is a **documents spoke**. In Temperance, enter through `citrinitas-build-documents` or `documents-orchestrator`. Load this file on demand. Do not add a hook, organ, or resident process.
+This folder is a standalone Agent Skill. It does not require a particular runtime or orchestrator.
 
-## When to use
-
-- The user asks for a README, landing docs, badges, or a repo architecture overview in Markdown.
-- A delivery workflow reaches ship hygiene (`website-delivery/7-ship`).
-- An existing README is stale after a real code change.
-
-## When not to use
-
-- Docs site → `mintlify` or `astro-wiki-publisher`
-- Release notes from git history → `changelog-generator`
-- PNG screenshots → `screenshots`
-- Mermaid GIF → `mermaid-to-gif`
-- NotebookLM assets → `notebooklm` (only if the user asked). Read `references/notebooklm.md`. Markdown sources work. JSON uploads are rejected.
-
-## Hosts
-
-Works as a standalone Agent Skill on Claude Code, Codex, Cursor, Grok, OpenCode, and Craft.
-
-Install from GitHub with the skills CLI (same pattern as other public skills):
+## Install
 
 ```bash
 npx skills add Sheshiyer/readme-skill
 ```
 
-Temperance: documents cluster spoke. Discovery hub is `citrinitas-build-documents`. The documents cluster stays deferred. Do not enumerate this spoke at startup.
+Copy the folder into the host skills directory if the CLI is unavailable. Keep `SKILL.md` at the skill root.
 
-Craft-only freshness hooks live in `optional/craft/`. Do not install them on Temperance.
+## When to use
 
-## Procedure
+- The user asks for a README or a Markdown project landing page.
+- An existing README is stale after a real code change.
+- The user also wants `CONTRIBUTING.md`.
 
-Alchemy names: Observe, Think, Plan, Build, Verify. Vestibule orients. PromptProcessing keeps the task. ISA accepts public copy. Nutrix records session-end metadata only. Do not write Hindsight.
+## When not to use
 
-### 1. Observe — scan
+- A documentation website
+- Release notes from git history
+- Screenshots or animated diagrams
+- A notebook or briefing, unless the user asked — then read `references/notebooklm.md`
+
+## Steps
+
+### 1. Scan
 
 From this skill directory:
 
@@ -59,25 +44,27 @@ From this skill directory:
 node scripts/scan.mjs "<repo-root>" --json
 ```
 
-Read the JSON. Do not scan `node_modules`, `.git`, build outputs, or secret files. Do not read `.env`, Keychain, credentials, or private tabs.
+Read the JSON. Skip `node_modules`, `.git`, build outputs, and secret files. Do not open `.env`, credential files, or private keys.
 
-If `scripts/scan.mjs` is missing, collect the same fields with Read/Glob/Grep. Match `references/scan.md`.
+If `scripts/scan.mjs` is missing, collect the same fields with file reads. Match `references/scan.md`. Do not invent values.
 
-### 2. Think — classify
+### 2. Classify
 
 Pick one personality from the scan: `cli`, `web`, `api`, `library`, `devops`, `ml`, `monorepo`, `agent-skill`, `other`.
 
-Record license, version, and GitHub owner/repo only when the origin remote is GitHub. Note whether this is a Temperance-registered project (`.planning/`, `ISA.md`, `AGENTS.md`).
+`agent-skill` wins when a root `SKILL.md` exists.
 
-### 3. Plan — ask only what blocks writing
+Record license, version, and GitHub owner/repo only when the origin remote is GitHub.
 
-Ask at most three questions. Use the host picker when one exists. Skip the interview when `--update` merge is valid or the user already answered.
+### 3. Ask
+
+Ask at most three questions. Skip the interview when `--update` merge is valid or the user already answered.
 
 Typical blockers: tagline, audience, install command, whether to write `CONTRIBUTING.md`.
 
 Read `references/compose.md` for section order and visual components.
 
-### 4. Build — write Markdown
+### 4. Write
 
 Default path: `<repo-root>/README.md`.
 
@@ -87,13 +74,13 @@ Write only sections the scan supports. Do not invent features, stars, coverage, 
 
 Wrap generated sections in `<!-- readme-gen:start:NAME -->` markers. See `references/update-mode.md`.
 
-If `--update` and markers exist, merge. If a major refactor is detected, back up to `README.old.md` and tell the user before regenerate.
+If `--update` and markers exist, merge. If a major refactor is detected, copy `README.md` to `README.old.md` and tell the user before regenerating.
 
 GitHub is optional. If there is no GitHub remote, skip GitHub badges and contributor stats. Do not require GitHub authentication.
 
-For Thoughtseed, Temperance, Cambium, or Hermes public READMEs, follow `references/safety.md`. Product names are allowed. Operator internals are not.
+Follow `references/safety.md` for secrets, local paths, and honesty.
 
-### 5. Verify
+### 5. Check
 
 ```bash
 node scripts/lint-readme.mjs "<repo-root>/README.md"
@@ -103,10 +90,6 @@ Fix every error. Re-run. Do not claim done while the linter fails.
 
 Do not commit, push, or publish unless the user asked.
 
-### 6. Learn
-
-Do not write memory. If Nutrix runs at session end, it may record that a README was written. That is not acceptance.
-
 ## Config
 
 Optional `<repo-root>/.readme-gen.json`:
@@ -115,15 +98,22 @@ Optional `<repo-root>/.readme-gen.json`:
 {
   "badgeStyle": "flat-square",
   "style": "modern",
-  "lastGenerated": "2026-12-26T00:00:00Z"
+  "lastGenerated": "2026-12-27T00:00:00Z"
 }
 ```
 
-## Authority
+## Invocation
 
-- ISA owns public-copy acceptance when `ISA.md` exists.
-- GSD owns the plan when `.planning/` exists. A NEXT-WAVE file is a proposal. It is not dispatch approval.
-- This skill does not choose a model pool and does not call Phloem.
+```
+/readme                         # scan cwd, write README.md
+/readme /path/to/repo           # scan another checkout
+/readme --style terminal        # ASCII hero
+/readme --style minimal         # title, hook, install, license
+/readme --update                # merge marked sections
+/readme --contributing          # also write CONTRIBUTING.md
+/readme --badges for-the-badge  # override badge style
+/readme --with-notebooklm       # optional briefing from Markdown sources
+```
 
 ## Load on demand
 
@@ -132,6 +122,7 @@ Optional `<repo-root>/.readme-gen.json`:
 | `references/scan.md` | Scan script missing or a field is unclear |
 | `references/compose.md` | Writing sections, badges, diagrams, styles |
 | `references/update-mode.md` | Existing README or `--update` |
-| `references/temperance.md` | Temperance, organs, or workflow routing |
-| `references/safety.md` | Secrets, internals, public-copy fence |
-| `references/notebooklm.md` | User asked for NotebookLM; CLI flags and upload limits |
+| `references/safety.md` | Secrets, paths, public-copy fence |
+| `references/notebooklm.md` | User asked for NotebookLM |
+
+`optional/craft/` is a leftover from an older Craft Agent drop. Skip it unless the host is Craft and the user asked for those hooks.

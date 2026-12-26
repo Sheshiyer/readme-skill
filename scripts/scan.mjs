@@ -374,7 +374,7 @@ function scan(root) {
       docs: Boolean(readmePath),
     },
     markers,
-    temperance: {
+    projectDocs: {
       planning: exists(path.join(root, ".planning")),
       isa: exists(path.join(root, "ISA.md")),
       agents: exists(path.join(root, "AGENTS.md")),

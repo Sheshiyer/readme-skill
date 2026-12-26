@@ -33,7 +33,7 @@ Then:
 
 1. Copy `README.md` to `README.old.md`
 2. Tell the user what changed
-3. Run the full Observe → Verify pipeline
+3. Run the full Scan → Check pipeline
 4. Write a new README with markers
 
 Do not regenerate when the user said "keep my intro" unless they also accept a backup.
@@ -58,6 +58,6 @@ Unmarked sections are user-owned. Merge never edits them.
 {
   "badgeStyle": "flat-square",
   "style": "modern",
-  "lastGenerated": "2026-12-26T00:00:00Z"
+  "lastGenerated": "2026-12-27T00:00:00Z"
 }
 ```

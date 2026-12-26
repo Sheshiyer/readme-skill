@@ -1,0 +1,10 @@
+{
+  "name": "readme-skill",
+  "version": "3.0.0",
+  "personality": "agent-skill",
+  "license": "MIT",
+  "github": "Sheshiyer/readme-skill",
+  "skill": true,
+  "ci": true,
+  "tests": true
+}

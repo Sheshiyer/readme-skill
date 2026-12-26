@@ -5,7 +5,7 @@
 <!-- readme-gen:start:badges -->
 [![Agent Skills](https://img.shields.io/badge/Agent_Skills-compatible-1b1b19?style=flat-square)](https://agentskills.io)
 [![License: MIT](https://img.shields.io/github/license/Sheshiyer/readme-skill?style=flat-square)](LICENSE)
-[![Version](https://img.shields.io/badge/version-2.0.0-3B82F6?style=flat-square)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-3.0.0-3B82F6?style=flat-square)](CHANGELOG.md)
 [![CI](https://img.shields.io/github/actions/workflow/status/Sheshiyer/readme-skill/ci.yml?style=flat-square)](https://github.com/Sheshiyer/readme-skill/actions)
 ![Stars](https://img.shields.io/github/stars/Sheshiyer/readme-skill?style=flat-square)
 <!-- readme-gen:end:badges -->
@@ -49,8 +49,8 @@ One folder. Claude Code, Codex, Cursor, Grok, OpenCode, and Craft. Install with 
 </td>
 <td width="50%" valign="top">
 
-### Temperance spoke
-Already routed from `citrinitas-build-documents` → `documents-orchestrator` → this skill. No new hook or organ.
+### Honest
+Write only what the scan supports. GitHub badges appear only when origin is GitHub. No invented metrics.
 
 </td>
 </tr>
@@ -68,8 +68,7 @@ The CLI asks which agents to wire. Copy works too. Keep `SKILL.md` at the skill 
 | Host | Path |
 |---|---|
 | Claude Code (project) | `.claude/skills/readme/` |
-| Cursor / Codex / Grok | user skills dir, or Temperance spoke below |
-| Temperance | `~/.agents/skill-clusters/skills/readme` (on demand, not a startup scan) |
+| Other Agent Skills hosts | the user skills directory for that host |
 
 ## Usage
 
@@ -87,76 +86,113 @@ The CLI asks which agents to wire. Copy works too. Keep `SKILL.md` at the skill 
 ## How it works
 
 ```
-Observe  node scripts/scan.mjs <root> --json
-Think    classify personality (cli / web / api / library / agent-skill / …)
-Plan     at most three questions, or none on a valid merge
-Build    Markdown with markers; GitHub badges only if origin is GitHub
-Verify   node scripts/lint-readme.mjs README.md
+Scan   node scripts/scan.mjs <root> --json
+Class  personality (cli / web / api / library / agent-skill / …)
+Ask    at most three questions, or none on a valid merge
+Write  Markdown with markers; GitHub badges only if origin is GitHub
+Check  node scripts/lint-readme.mjs README.md
 ```
+
+<p align="center">
+  <img src="assets/graphics/02-pipeline.png" alt="Scan, Class, Ask, Write, Check" width="720" />
+</p>
 
 <!-- readme-gen:start:architecture -->
 ```mermaid
 graph LR
-  A[citrinitas-build-documents] --> B[documents-orchestrator]
-  B --> C[readme spoke]
-  C --> D[scan.mjs]
-  C --> E[README.md]
-  E --> F[lint-readme.mjs]
-  B --> G[notebooklm / changelog / screenshots]
+  A[scan.mjs] --> B[classify]
+  B --> C[README.md]
+  C --> D[lint-readme.mjs]
 ```
 <!-- readme-gen:end:architecture -->
 
 <!-- readme-gen:start:tree -->
 ```
 readme-skill/
-├── SKILL.md              # procedure
-├── scripts/scan.mjs      # deterministic scan
+├── SKILL.md
+├── scripts/scan.mjs
 ├── scripts/lint-readme.mjs
-├── references/           # loaded on demand
-└── optional/craft/       # not Temperance hooks
+├── references/
+├── assets/
+└── optional/craft/
 ```
 <!-- readme-gen:end:tree -->
 
-## Limits
+## See it work
 
-Sibling document work stays on sibling spokes.
+One workspace. The camera is the cut.
 
-| Need | Spoke |
+<p align="center">
+  <img src="assets/graphics/still-scan.jpg" alt="scan.mjs JSON identity for readme-skill 3.0.0" width="48%" />
+  <img src="assets/graphics/still-readme.jpg" alt="README.md written in the product session" width="48%" />
+</p>
+<p align="center">
+  <img src="assets/graphics/still-tree.jpg" alt="readme-skill file tree" width="48%" />
+  <img src="assets/graphics/still-install.jpg" alt="npx skills add Sheshiyer/readme-skill" width="48%" />
+</p>
+
+![scan.mjs identity](assets/graphics/01-scan.png)
+
+![npx skills add Sheshiyer/readme-skill](assets/graphics/03-install.png)
+
+Live CLI on this repo (`assets/cli/`):
+
+```text
+$ node scripts/scan.mjs . --json
+{
+  "name": "readme-skill",
+  "version": "3.0.0",
+  "personality": "agent-skill",
+  "license": "MIT",
+  "github": "Sheshiyer/readme-skill",
+  "skill": true,
+  "ci": true,
+  "tests": true
+}
+
+$ node scripts/lint-readme.mjs README.md --json
+{ "ok": true, "errors": [], "warnings": [] }
+
+$ node --test scripts/scan.test.mjs
+ok  4 tests
+```
+
+Audio stems for the 24s session (`assets/audio/`):
+
+| Stem | Role |
 |---|---|
-| Docs site | `mintlify` / `astro-wiki-publisher` |
-| Changelog | `changelog-generator` |
-| Notebook intelligence | `notebooklm` |
-| Diagram GIF | `mermaid-to-gif` |
-| Marketing PNG | `screenshots` |
+| [01-bed.mp3](assets/audio/01-bed.mp3) | low constellation bed |
+| [02-keys.mp3](assets/audio/02-keys.mp3) | editor keystrokes |
+| [03-ticks.mp3](assets/audio/03-ticks.mp3) | clock |
+| [04-whoosh.mp3](assets/audio/04-whoosh.mp3) | camera move |
+| [05-chime.mp3](assets/audio/05-chime.mp3) | settle |
+| [mix.mp3](assets/audio/mix.mp3) | combined bed |
 
-This skill does not invent metrics, require GitHub auth, install Craft hooks on Temperance, or upload JSON to NotebookLM.
+24s product film (1920×1080, 60fps) and lossless WAV stems ship on the [v3.0.0 release](https://github.com/Sheshiyer/readme-skill/releases/tag/v3.0.0). Pack index: [`assets/README.md`](assets/README.md).
 
 <!-- readme-gen:start:notebooklm-report -->
-### NotebookLM check (2026-12-26)
-
-CLI `notebooklm-py` 0.8.0 authenticated. A notebook titled **readme-skill v2 public sources** ingested `SKILL.md`, `README.md`, and `references/temperance.md` (all `ready`). A briefing-doc artifact completed and downloaded.
-
-JSON upload (`package.json`) was rejected with HTTP 400. `generate report --wait` works. `generate mind-map --wait` is not a valid flag.
-
-The briefing restated the six-phase flow, merge markers, and host install paths. It is a snapshot of the sources, not extra evidence.
-
-<!-- readme-gen:start:notebooklm-mindmap -->
-```mermaid
-graph TD
-  S[readme skill] --> P[Scan and write Markdown]
-  S --> I[Install: npx skills add / copy]
-  S --> A[Observe Think Plan Build Verify]
-  S --> T[Temperance: documents spoke]
-  S --> X[Limits: no invented metrics]
-```
-<!-- readme-gen:end:notebooklm-mindmap -->
+Standalone Agent Skill. Install with `npx skills add Sheshiyer/readme-skill`. Scan the repo, classify personality, ask at most three questions, write merge-safe Markdown, lint. Never invent metrics. Optional NotebookLM uses public Markdown only.
 <!-- readme-gen:end:notebooklm-report -->
 
 <!-- readme-gen:start:notebooklm-metadata -->
-- assets-dir: `.readme-notebooklm/` (gitignored)
-- artifact: Executive Briefing: README Agent Skill
-- generated-at: 2026-12-26
+NotebookLM snapshot · report + mind map + infographic + brief audio + explainer video · 2026-12-27 · public Markdown sources
 <!-- readme-gen:end:notebooklm-metadata -->
+
+<p align="center">
+  <img src="assets/notebooklm/infographic.jpg" alt="NotebookLM workflow infographic for the README Agent Skill" width="720" />
+</p>
+
+[1:25 audio brief](assets/notebooklm/audio-brief.mp3) from the same public Markdown. NotebookLM explainer video (7:20, 1280×720) ships on the [v3.0.0 release](https://github.com/Sheshiyer/readme-skill/releases/tag/v3.0.0).
+
+<p align="center">
+  <img src="assets/notebooklm/video-poster.jpg" alt="NotebookLM explainer poster" width="720" />
+</p>
+
+## Limits
+
+This skill writes `README.md`. It does not build a docs site, a changelog from git history, screenshots, or a notebook unless the user asked.
+
+It does not invent metrics, require GitHub auth, or upload JSON to NotebookLM.
 
 ## Verify this repo
 
@@ -174,16 +210,8 @@ node --test scripts/scan.test.mjs
 | Tests | `node --test` on scan and lint |
 | CI | `.github/workflows/ci.yml` |
 | License | MIT |
-| Docs | This README, `CHANGELOG.md`, `references/` |
+| Docs | This README, `CHANGELOG.md`, `references/`, `assets/` |
 <!-- readme-gen:end:health -->
-
-## Temperance
-
-Read `references/temperance.md` when the host is Temperance Engine.
-
-- Documents cluster stays deferred.
-- `website-delivery/7-ship` already lists `readme`.
-- Craft hooks in `optional/craft/` stay optional. Do not install them on Temperance.
 
 ## License
 

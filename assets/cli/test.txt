@@ -1,0 +1,16 @@
+▶ scan.mjs
+  ✔ scans this skill repo as an agent-skill (99.437375ms)
+  ✔ parses a GitHub remote without network (124.935417ms)
+✔ scan.mjs (224.848833ms)
+▶ lint-readme.mjs
+  ✔ accepts paired markers (54.539083ms)
+  ✔ fails unpaired markers and secrets (54.511625ms)
+✔ lint-readme.mjs (109.201917ms)
+ℹ tests 4
+ℹ suites 2
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 394.835208

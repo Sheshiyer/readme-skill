@@ -10,13 +10,13 @@ Include a section only when the scan justifies it. An empty section is worse tha
 4. Features grid — only from real code. HTML two-column table is allowed.
 5. Quick start — install commands the repo actually supports
 6. Architecture — Mermaid when there are three or more source directories
-7. Directory tree — short, emoji optional, no secrets
+7. Directory tree — short, no secrets
 8. Health scorecard — from `health.*` booleans. Do not invent coverage percents.
 9. Contributing — link `CONTRIBUTING.md` or a short section
 10. License — the detected SPDX id
 11. Footer — Capsule footer wave using the **same** `customColorList` as the hero
 
-NotebookLM sections exist only when the user asked and the `notebooklm` spoke produced artifacts. Wrap them in `notebooklm-*` markers.
+NotebookLM sections exist only when the user asked and `references/notebooklm.md` produced artifacts. Wrap them in `notebooklm-*` markers.
 
 ## Styles
 
@@ -38,7 +38,7 @@ Capsule `customColorList` by personality:
 
 URL-encode the project name and tagline. Keep `fontColor=ffffff`.
 
-ASCII fallback: box-drawing characters. Do not `pip install` pyfiglet. If `figlet` or `pyfiglet` is already on PATH, you may use it.
+ASCII fallback: box-drawing characters. Do not install figlet. If `figlet` is already on PATH, you may use it.
 
 ## Badges
 
@@ -50,7 +50,7 @@ Row 3 — GitHub stars/forks/issues only when `github` is set.
 
 Do not emit more than a dozen meaningful badges.
 
-For a skill repository, the first install line is `npx skills add {owner}/{repo}` when the origin is GitHub. Then show copy/symlink paths for hosts the scan cannot detect.
+For a skill repository, the first install line is `npx skills add {owner}/{repo}` when the origin is GitHub.
 
 ## Skillicons map
 
@@ -74,11 +74,11 @@ Root README gets a package table and an optional Mermaid dependency graph. Per-p
 
 ## Voice
 
-STE-flavored prose: short sentences, active voice, no synonym rotation for the same thing. The hook may be vivid. Do not use empty marketing adjectives.
+Short sentences, active voice, no synonym rotation for the same thing. The hook may be vivid. Do not use empty marketing adjectives.
 
 ## Limits
 
-Say what this README (or this skill) will not do. Pull from real siblings: docs sites, changelogs, screenshots, GIFs, NotebookLM. A limits list from evidence beats a feature list from hope.
+Say what this README will not do. Pull from evidence: docs sites, changelogs, screenshots, GIFs. A limits list from evidence beats a feature list from hope.
 
 ## CONTRIBUTING.md
 

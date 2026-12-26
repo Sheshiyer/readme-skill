@@ -1,0 +1,180 @@
+{
+  "name": "README Agent Skill",
+  "children": [
+    {
+      "name": "Overview & Core Purpose",
+      "children": [
+        {
+          "name": "Standalone Agent Skill"
+        },
+        {
+          "name": "Scan repo & write truthful README.md"
+        },
+        {
+          "name": "Editable Markdown with optional chrome"
+        },
+        {
+          "name": "No invented metrics, features, stars, or coverage"
+        }
+      ]
+    },
+    {
+      "name": "Execution Pipeline",
+      "children": [
+        {
+          "name": "1. Scan",
+          "children": [
+            {
+              "name": "Run node scripts/scan.mjs --json"
+            },
+            {
+              "name": "Extract identity, tech stack, health, structure"
+            },
+            {
+              "name": "Skip node_modules, build outputs, and secret files"
+            }
+          ]
+        },
+        {
+          "name": "2. Classify",
+          "children": [
+            {
+              "name": "Determine personality (cli, web, api, agent-skill, etc.)"
+            },
+            {
+              "name": "agent-skill wins if SKILL.md exists"
+            }
+          ]
+        },
+        {
+          "name": "3. Ask",
+          "children": [
+            {
+              "name": "Ask at most three questions"
+            },
+            {
+              "name": "Skip if merge valid or inputs provided"
+            }
+          ]
+        },
+        {
+          "name": "4. Write",
+          "children": [
+            {
+              "name": "Generate Markdown using markers"
+            },
+            {
+              "name": "Apply visual styles (modern, terminal, minimal)"
+            },
+            {
+              "name": "Support merge or regenerate modes"
+            }
+          ]
+        },
+        {
+          "name": "5. Check",
+          "children": [
+            {
+              "name": "Run node scripts/lint-readme.mjs"
+            },
+            {
+              "name": "Fix all linter errors before finishing"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Installation & Usage",
+      "children": [
+        {
+          "name": "npx skills add Sheshiyer/readme-skill"
+        },
+        {
+          "name": "/readme command with CLI options"
+        },
+        {
+          "name": "Host-agnostic (Claude Code, Cursor, OpenCode, etc.)"
+        }
+      ]
+    },
+    {
+      "name": "README Composition & Layout",
+      "children": [
+        {
+          "name": "Hero banner & badge bars"
+        },
+        {
+          "name": "Hook paragraph & features grid"
+        },
+        {
+          "name": "Quick start & directory tree"
+        },
+        {
+          "name": "Mermaid architecture diagram"
+        },
+        {
+          "name": "Health scorecard from evidence"
+        }
+      ]
+    },
+    {
+      "name": "Update & Merge Modes",
+      "children": [
+        {
+          "name": "Merge",
+          "children": [
+            {
+              "name": "Replaces only content inside <!-- readme-gen --> markers"
+            },
+            {
+              "name": "Preserves user-written sections"
+            }
+          ]
+        },
+        {
+          "name": "Regenerate",
+          "children": [
+            {
+              "name": "Triggered by major language/framework changes"
+            },
+            {
+              "name": "Backs up existing file to README.old.md"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Safety & Guidelines",
+      "children": [
+        {
+          "name": "Never read or output secrets or local paths"
+        },
+        {
+          "name": "GitHub details optional (origin remote only)"
+        },
+        {
+          "name": "Optional NotebookLM integration via public Markdown only"
+        },
+        {
+          "name": "Do not commit or publish unless explicitly asked"
+        }
+      ]
+    },
+    {
+      "name": "Release History",
+      "children": [
+        {
+          "name": "3.0.0: Standalone Agent Skill & procedure refinement"
+        },
+        {
+          "name": "2.0.0: Compact Agent Skill & CI integration"
+        },
+        {
+          "name": "1.0.0: Initial Craft Agent skill release"
+        }
+      ]
+    }
+  ]
+}

@@ -1,8 +1,16 @@
-.worktrees/
+
 .DS_Store
+.planning/
+.readme-notebooklm/
 .superset/
-.planning/NEXT-WAVE.json
 .temperance/manifest.json
 .temperance/project.json
+.worktrees/
+# product pack binaries (release assets)
+assets/audio/*.wav
+assets/film/*.mp4
+assets/graphics/still-*.png
 README.old.md
-.readme-notebooklm/
+assets/notebooklm/infographic.png
+assets/notebooklm/*.mp4
+assets/notebooklm/*.wav

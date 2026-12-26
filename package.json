@@ -1,6 +1,6 @@
 {
   "name": "readme-skill",
-  "version": "2.0.0",
+  "version": "3.0.0",
   "private": true,
   "description": "Agent Skill that scans a repository and writes a truthful README.md",
   "license": "MIT",
