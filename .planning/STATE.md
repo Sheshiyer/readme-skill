@@ -10,7 +10,7 @@ Phase: v2 standalone skill
 Status: Active
 Last activity: v2/temperance-standalone
 
-Progress: [████████░░] 80% — skill body and scripts landed; GitHub publish and cluster pin follow the commit.
+Progress: [█████████░] 90% — v2 landed at 4c59419. Remaining: push the branch and confirm the skill-clusters spoke pin.
 
 ## Session Continuity
 
